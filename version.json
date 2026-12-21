@@ -1,9 +1,9 @@
 {
-  "version": "3.15.0",
-  "wheel": "jeiko-3.15.0-py3-none-any.whl",
-  "sha256": "e29f7c24870019793e5fa9353264124fcf0e206bd85134ce39ef7fca7e5ab583",
+  "version": "3.16.0",
+  "wheel": "jeiko-3.16.0-py3-none-any.whl",
+  "sha256": "a23e393aa2170934c8725e31c5ed4a4a42e393475f2dc6266809c9cdd53e775a",
   "requirements": "dist/requirements.txt",
   "requirements_sha256": "6657bbd10b7df4480619f22662cee9411255c59601e2a3a69594e8661599c1ad",
-  "released_at": "2026-12-20T13:44:30Z",
+  "released_at": "2026-12-21T05:58:02Z",
   "min_python": "3.10"
 }
