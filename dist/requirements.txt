@@ -1,6 +1,6 @@
 asgiref==3.12.1
 cachetools==7.1.7
-certifi==2026.7.22
+certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.0
 # Minification du CSS à collectstatic (cf. jeiko/staticfiles.py). Pur Python,
@@ -11,8 +11,8 @@ csscompressor==0.9.5
 rjsmin==1.2.4
 # Analyse du CSS global du site, avant bornage au contenu (E-08).
 tinycss2>=1.2,<2
-cryptography==50.0.0
-Django==5.2.18
+cryptography==51.0.1
+Django==5.2.20
 django-allauth==65.19.1
 # Double authentification forte (allauth.mfa) : clés de sécurité et passkeys
 # (WebAuthn), QR code de l'application d'authentification. Sans eux, le site
@@ -21,47 +21,51 @@ fido2==2.2.1
 qrcode==8.2
 django-fernet-encrypted-fields==0.4.0
 # NEWS-01 : SPF, DKIM et DMARC du domaine d'envoi des newsletters.
-dnspython==2.8.0
+dnspython==2.9.2; python_version >= "3.11"
+dnspython==2.8.0; python_version < "3.11"
 google-api-core==2.34.0
 google-api-python-client==2.198.0
 google-auth==2.56.3
 google-auth-httplib2==0.4.1
 google-auth-oauthlib==1.4.0
 googleapis-common-protos==1.75.1
-gunicorn==26.0.0
+gunicorn==27.0.1
 # Jours fériés par pays et région, pour fermer les créneaux de l'agenda.
 holidays==0.105
 httplib2==0.32.0
 idna==3.18
 nh3>=0.2,<1
-oauthlib==3.3.1
+oauthlib==4.0.1
 packaging==26.3
-pillow==12.3.0
+# Pillow 13 et dnspython 2.9 exigent Python 3.11 ; Ubuntu 22.04 (3.10) garde la
+# dernière qui l'accepte, comme fonttools plus bas (DIST-01).
+pillow==13.0.0; python_version >= "3.11"
+pillow==12.3.0; python_version < "3.11"
 proto-plus==1.28.3
 protobuf==7.35.1
 psycopg2-binary==2.9.12
-pyasn1==0.6.4
+pyasn1==0.6.5
 pyasn1_modules==0.4.2
 pycparser==3.0
-PyJWT==2.13.0
+PyJWT==2.15.1
 pymemcache==4.0.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
-python-dotenv>=1.0
+python-dotenv>=1.2.2
 requests==2.34.2
 requests-oauthlib==2.0.0
 
 rsa==4.9.1
 six==1.17.0
-sqlparse==0.6.0
+sqlparse==0.6.1
 stripe==15.5.0
 typing_extensions==4.16.0
 uritemplate==4.2.0
-urllib3==2.7.0
+urllib3==2.8.1
 # PDF (jeiko.pdf, D-10). Demande Pango côté système : posé par l'installeur
 # (03_check_dependencies.sh, et migrate_site.sh sur un serveur en service).
 weasyprint==70.0
-brotli==1.2.0
+brotli==1.2.1
 cssselect2==0.10.1
 # fonttools 4.66 exige Python 3.11 ; Ubuntu 22.04 est en 3.10 (DIST-01) :
 # là, la dernière qui l'accepte — WeasyPrint demande 4.59.2 au moins.
